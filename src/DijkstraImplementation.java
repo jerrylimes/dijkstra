@@ -9,6 +9,8 @@ public class DijkstraImplementation {
         int V = adj.size();
         // priority queue storing (distance, node) AND sorting the queue by distance
         // note that while the priority queue stores pairs of (distance, node), the ArrayList<int[]> adj stores pairs of (node, weight)
+        // it's a MIN-heap! When you pop off pq it's giving the node with the smallest distance
+        // that's how you should traverse a graph using a "known-distance-path" table too
         PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> a[0] - b[0]);
         // array recording distance
         int[] dist = new int[V];
@@ -34,9 +36,9 @@ public class DijkstraImplementation {
             // explore adjacent nodes
             for (int[] p : adj.get(u)) {
                 int v = p[0]; // distance of neighbor
-                int w = p[1]; // weight of neighbor
+                int w = p[1]; // weight of path to neighbor
                 // if we found a shorter path to v through u, update it
-                if (dist[u] + w < dist[v]) {
+                if (dist[v] == -1 || dist[u] + w < dist[v]) {
                     // new distance would be the current node's distance + the weight of the edge going from the current node to the neighbor v
                     dist[v] = dist[u] + w;
                     // insert the neighbor into the priority queue
